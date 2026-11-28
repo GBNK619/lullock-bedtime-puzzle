@@ -34,12 +34,12 @@ body[data-stage="breathing"]{ background: radial-gradient(120% 90% at 50% 0%, #0
 #app {
   max-width: 860px;
   margin: 0 auto;
-  padding: 28px 20px 40px;
+  padding: 18px 20px 24px;
 }
 
 h1 {
   margin: 0;
-  font-size: 44px;
+  font-size: 38px;
   font-weight: normal;
   letter-spacing: 0.35em;
   text-indent: 0.35em;
@@ -54,7 +54,7 @@ h1 {
 }
 
 #stageBar {
-  margin: 22px auto 6px;
+  margin: 14px auto 4px;
   display: flex;
   justify-content: center;
   gap: 18px;
@@ -77,9 +77,10 @@ h1 {
 
 #ringWrap {
   position: relative;
-  width: 720px;
-  max-width: 94vw;
-  margin: 10px auto 0;
+  /* The whole page fits a 1280x800 desktop window: the ring shrinks with
+     the viewport height so the controls stay on screen, never scrolled. */
+  width: min(560px, calc(100vh - 300px), 94vw);
+  margin: 8px auto 0;
   aspect-ratio: 1 / 1;
 }
 
@@ -110,7 +111,7 @@ body[data-stage="drift"]    #nightVeil { opacity: 0.52; }
 body[data-stage="breathing"] #nightVeil { opacity: 0.6; }
 
 #controls {
-  margin: 18px auto 0;
+  margin: 12px auto 0;
   display: flex;
   justify-content: center;
   gap: 14px;
@@ -141,7 +142,7 @@ body[data-stage="breathing"] #nightVeil { opacity: 0.6; }
 #soundToggle { font-size: 15px; font-style: italic; }
 
 #footerNote {
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   color: var(--ink-dim);
   font-style: italic;
   font-size: 15px;

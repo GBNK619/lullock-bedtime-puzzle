@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-stage="dusk">
+  <main id="app">
+    <header>
+      <h1>Lullock</h1>
+      <p id="tagline">the bedtime puzzle that dims you to sleep</p>
+    </header>
+
+    <section id="stageBar">
+      <span id="stageName">Dusk</span>
+      <span id="stageHint">Turn the ring until the moon rests in the crescent.</span>
+    </section>
+
+    <div id="ringWrap">
+      <canvas id="ringCanvas" width="720" height="720" aria-label="A ring of glowing orbs. Turn it until the pale moon orb rests in the crescent at the top."></canvas>
+      <div id="nightVeil" aria-hidden="true"></div>
+    </div>
+
+    <div id="controls">
+      <button id="turnLeft" type="button" aria-label="Turn the ring left">&#8249;</button>
+      <button id="turnRight" type="button" aria-label="Turn the ring right">&#8250;</button>
+      <button id="soundToggle" type="button" aria-label="Toggle the soft night sound">sound: on</button>
+    </div>
+
+    <p id="footerNote">No score. No timer. Nothing to lose. Just turn, settle, and dim.</p>
+
+    <section id="breathing" hidden>
+      <div id="breathCircle" aria-hidden="true"></div>
+      <p id="breathText">breathe in&hellip;</p>
+      <p id="breathCount">breath 1 of 4</p>
+      <p id="goodNight" hidden>good night &mdash; sleep well</p>
+      <button id="beginAgain" type="button" hidden>begin again</button>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

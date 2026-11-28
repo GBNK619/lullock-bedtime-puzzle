@@ -1,0 +1,213 @@
+/* Lullock — a calm low-contrast palette that stays readable as it darkens. */
+
+:root {
+  --ink: #dfe6f5;
+  --ink-dim: #9aa7c4;
+  --gold: #f2d9a0;
+  --panel: rgba(16, 22, 46, 0.55);
+  --button: rgba(38, 50, 92, 0.75);
+  --button-hover: rgba(56, 70, 120, 0.9);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(120% 90% at 50% 0%, #232c52 0%, #141a36 48%, #0a0e22 100%);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+  transition: background 2.5s ease;
+}
+
+/* Each stage deepens the night a little further. */
+body[data-stage="twilight"] { background: radial-gradient(120% 90% at 50% 0%, #1b2342 0%, #10142c 48%, #070a1a 100%); }
+body[data-stage="night"]    { background: radial-gradient(120% 90% at 50% 0%, #141a33 0%, #0b0f24 48%, #05070f 100%); }
+body[data-stage="drift"]    { background: radial-gradient(120% 90% at 50% 0%, #0e1226 0%, #080b1a 48%, #03040a 100%); }
+body[data-stage="breathing"]{ background: radial-gradient(120% 90% at 50% 0%, #0b0f20 0%, #060814 48%, #02030a 100%); }
+
+#app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 44px;
+  font-weight: normal;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  color: var(--gold);
+}
+
+#tagline {
+  margin: 6px 0 0;
+  font-style: italic;
+  color: var(--ink-dim);
+  font-size: 17px;
+}
+
+#stageBar {
+  margin: 22px auto 6px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+#stageName {
+  font-size: 22px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+#stageHint {
+  font-size: 16px;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+#ringWrap {
+  position: relative;
+  width: 720px;
+  max-width: 94vw;
+  margin: 10px auto 0;
+  aspect-ratio: 1 / 1;
+}
+
+#ringCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#ringCanvas:active { cursor: grabbing; }
+
+#nightVeil {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #02030a;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 2.5s ease;
+}
+
+body[data-stage="twilight"] #nightVeil { opacity: 0.16; }
+body[data-stage="night"]    #nightVeil { opacity: 0.34; }
+body[data-stage="drift"]    #nightVeil { opacity: 0.52; }
+body[data-stage="breathing"] #nightVeil { opacity: 0.6; }
+
+#controls {
+  margin: 18px auto 0;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  align-items: center;
+}
+
+#controls button {
+  font-family: inherit;
+  font-size: 20px;
+  color: var(--ink);
+  background: var(--button);
+  border: 1px solid rgba(223, 230, 245, 0.25);
+  border-radius: 999px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.4s ease, transform 0.2s ease;
+}
+
+#controls button:hover { background: var(--button-hover); }
+#controls button:active { transform: scale(0.96); }
+
+#turnLeft, #turnRight {
+  font-size: 30px;
+  line-height: 1;
+  padding: 6px 26px 10px;
+}
+
+#soundToggle { font-size: 15px; font-style: italic; }
+
+#footerNote {
+  margin: 20px 0 0;
+  color: var(--ink-dim);
+  font-style: italic;
+  font-size: 15px;
+}
+
+/* ---- breathing cue ---- */
+
+#breathing {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(90% 70% at 50% 50%, #10152e 0%, #05070f 100%);
+  z-index: 10;
+}
+
+#breathing[hidden] { display: none; }
+
+#breathCircle {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 217, 160, 0.55) 0%, rgba(242, 217, 160, 0.12) 55%, rgba(242, 217, 160, 0) 72%);
+  border: 1px solid rgba(242, 217, 160, 0.5);
+  transition: transform 4s ease-in-out, opacity 4s ease-in-out;
+  transform: scale(0.62);
+  opacity: 0.75;
+}
+
+#breathCircle.in  { transform: scale(1); opacity: 1; }
+#breathCircle.out { transform: scale(0.62); opacity: 0.75; }
+
+#breathText {
+  margin: 0;
+  font-size: 30px;
+  font-style: italic;
+  color: var(--ink);
+}
+
+#breathCount {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+#goodNight {
+  margin: 0;
+  font-size: 34px;
+  color: var(--gold);
+  font-style: italic;
+}
+
+#beginAgain {
+  font-family: inherit;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--ink);
+  background: var(--button);
+  border: 1px solid rgba(223, 230, 245, 0.25);
+  border-radius: 999px;
+  padding: 10px 26px;
+  cursor: pointer;
+}
+
+#beginAgain:hover { background: var(--button-hover); }
